@@ -1,0 +1,53 @@
+<div class="bilan-container">
+  <div class="bilan-card">
+    <h1>Bilan Journalier</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card sport">
+        <div class="stat-info">
+          <span class="stat-label">Calories brûlées</span>
+          <span class="stat-value">{{ getTotalCalories() }} cal</span>
+        </div>
+      </div>
+      <div class="stat-card hydra">
+        <div class="stat-info">
+          <span class="stat-label">Hydratation</span>
+          <span class="stat-value">{{ getTotalHydratation() }} ml</span>
+        </div>
+      </div>
+      <div class="stat-card objectif">
+        <div class="stat-info">
+          <span class="stat-label">Calories restantes</span>
+          <span class="stat-value">{{ getBilanCaloriqueRestant() }} cal</span>
+        </div>
+      </div>
+    </div>
+
+    @if (alertesDeSante()) {
+      <div class="alerte" [class.alerte-warning]="getTotalHydratation() < 1500" [class.alerte-success]="getTotalHydratation() >= 1500">
+        {{ alertesDeSante() }}
+      </div>
+    }
+
+    <div class="activites-section">
+      <h2>Visualisation du journal</h2>
+      <ul class="activites-list">
+        @for (activite of activites(); track activite.id) {
+          <li class="activite-item" [class.sport]="activite.type === 'SPORT'" [class.hydra]="activite.type === 'HYDRATATION'">
+            <span class="activite-type-badge">{{ activite.type === 'SPORT' ? 'cal' : 'hydra' }}</span>
+            <span class="activite-nom">{{ activite.nom }}</span>
+            <span class="activite-valeur">
+              {{ activite.valeur }} {{ activite.type === 'SPORT' ? 'cal' : 'ml' }}
+            </span>
+          </li>
+        } @empty {
+          <li class="activite-empty">Aucune activité enregistrée</li>
+        }
+      </ul>
+    </div>
+
+    <button class="btn-add" (click)="openPageFormActivity()">
+     Ajouter une activité
+    </button>
+  </div>
+</div>

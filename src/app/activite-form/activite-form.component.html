@@ -1,0 +1,58 @@
+<div class="form-container">
+  <div class="form-card">
+    <h2>Ajouter une activité</h2>
+
+    <form (ngSubmit)="ajouterActivite()">
+      <div class="form-group">
+        <label for="nom">Nom de l'activité</label>
+        <input
+          id="nom"
+          type="text"
+          placeholder="Ex: Course à pied, Eau..."
+          [ngModel]="nom()"
+          (ngModelChange)="nom.set($event)"
+          name="nom"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="type">Type</label>
+        <select
+          id="type"
+          [ngModel]="type()"
+          (ngModelChange)="type.set($event)"
+          name="type"
+        >
+          <option value="SPORT"> Sport (calories)</option>
+          <option value="HYDRATATION">Hydratation (ml)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="valeur">
+          {{ type() === 'SPORT' ? 'Calories brûlées' : 'Quantité (ml)' }}
+        </label>
+        <input
+          id="valeur"
+          type="number"
+          [placeholder]="type() === 'SPORT' ? 'Ex: 300' : 'Ex: 500'"
+          [ngModel]="valeur()"
+          (ngModelChange)="valeur.set($event)"
+          name="valeur"
+          min="1"
+          required
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="retour()">
+          Retour
+        </button>
+        <button type="submit" class="btn-primary">
+          Ajouter
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
